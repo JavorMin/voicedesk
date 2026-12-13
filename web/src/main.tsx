@@ -23,11 +23,11 @@ function App() {
   return (
     <>
       <OfflineBanner mode={cfg.mode} />
-      <header className="flex flex-wrap items-center gap-4 border-b bg-white px-4 py-3">
-        <h1 className="flex items-center gap-2 text-lg font-semibold"><img src={LOGO} alt="" className="size-7" />{cfg.business} <span className="font-normal text-slate-500">front desk (demo)</span></h1>
+      <header className="flex flex-wrap items-center gap-4 border-b-4 border-brand-500 bg-linear-to-r from-slate-800 via-brand-800 to-brand-600 px-4 py-3 text-white">
+        <h1 className="flex items-center gap-2 text-lg font-semibold"><img src={LOGO} alt="" className="size-7" />{cfg.business} <span className="font-normal text-slate-200">front desk (demo)</span></h1>
         <nav className="flex gap-3 text-sm">
-          <a href="#/" className={`inline-flex items-center gap-1.5 ${admin ? 'text-blue-700 underline' : 'font-semibold'}`}><Icon name="phone" />Call</a>
-          <a href="#/admin" className={`inline-flex items-center gap-1.5 ${admin ? 'font-semibold' : 'text-blue-700 underline'}`}><Icon name="gauge" />Admin</a>
+          <a href="#/" className={`inline-flex items-center gap-1.5 ${admin ? 'text-slate-200 hover:text-white' : 'font-semibold underline underline-offset-4'}`}><Icon name="phone" />Call</a>
+          <a href="#/admin" className={`inline-flex items-center gap-1.5 ${admin ? 'font-semibold underline underline-offset-4' : 'text-slate-200 hover:text-white'}`}><Icon name="gauge" />Admin</a>
         </nav>
         <div className="ml-auto"><ModeBadges mode={cfg.mode} /></div>
       </header>

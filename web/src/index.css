@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+/* Project palette: #1d356d #52366f #86396e #c23e73. Green, amber and red stay for status only. */
+@theme {
+  --font-display: Candara, Optima, "Trebuchet MS", sans-serif;
+  --color-page: #f6eff6;
+  --color-slate-50: #f9fafc;
+  --color-slate-100: #f1f3f7;
+  --color-slate-200: #e0e5ec;
+  --color-slate-300: #ccd2dd;
+  --color-slate-400: #838d9e;
+  --color-slate-500: #5f6878;
+  --color-slate-600: #4b5464;
+  --color-slate-700: #38414f;
+  --color-slate-800: #1d356d;
+  --color-slate-900: #111825;
+  --color-brand-50: #fff7fb;
+  --color-brand-100: #ffecf6;
+  --color-brand-200: #ffd8e9;
+  --color-brand-300: #f9bed9;
+  --color-brand-400: #c46a97;
+  --color-brand-500: #c23e73;
+  --color-brand-600: #86396e;
+  --color-brand-700: #6d1b49;
+  --color-brand-800: #52366f;
+  --color-brand-900: #3a001f;
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--color-slate-300); }
+  :root { accent-color: var(--color-brand-600); }
+  h1 { font-family: var(--font-display); }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 1px; }
+}

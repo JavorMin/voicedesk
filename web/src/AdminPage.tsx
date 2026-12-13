@@ -71,7 +71,7 @@ export default function AdminPage() {
           </thead>
           <tbody>
             {calls.map((c) => (
-              <tr key={c.id} onClick={() => open(c.id)} className={`cursor-pointer border-t hover:bg-blue-50 ${detail?.call.id === c.id ? 'bg-blue-50' : ''}`}>
+              <tr key={c.id} onClick={() => open(c.id)} className={`cursor-pointer border-t hover:bg-brand-50 ${detail?.call.id === c.id ? 'bg-brand-50' : ''}`}>
                 <td className="p-2">{when(c.started_at)}</td><td>{c.outcome ?? 'in progress'}</td>
                 <td>{c.duration_s == null ? '-' : `${c.duration_s} s`}</td><td>{c.turns}</td>
                 <td>{ms(c.llm_first_token_p50_ms)}</td><td>{ms(c.first_audio_p50_ms)}</td>
@@ -92,7 +92,7 @@ export default function AdminPage() {
           <ol className="mt-3 space-y-2 text-sm">
             {detail.turns.map((t) => (
               <li key={t.idx}>
-                <div className={t.role === 'caller' ? 'text-blue-800' : ''}>
+                <div className={t.role === 'caller' ? 'text-brand-800' : ''}>
                   <strong>{t.role}</strong>: {t.text}
                   {t.interrupted ? <em className="ml-2 text-amber-700">(interrupted; text = what the caller heard)</em> : null}
                 </div>

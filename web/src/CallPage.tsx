@@ -30,7 +30,7 @@ const INDICATOR_STYLE: Record<Indicator, string> = {
   connecting: 'bg-slate-200 text-slate-700',
   listening: 'bg-emerald-100 text-emerald-800',
   thinking: 'bg-amber-100 text-amber-900',
-  speaking: 'bg-blue-100 text-blue-800',
+  speaking: 'bg-brand-100 text-brand-800',
   ended: 'bg-slate-300 text-slate-800',
 }
 
@@ -314,7 +314,7 @@ export default function CallPage({ cfg }: { cfg: Config }) {
               <p key={l.key} className={`font-mono text-xs ${l.error ? 'text-red-700' : 'text-slate-500'}`}><Icon name="shield" className="mr-1 size-3.5 align-text-bottom" />tool: {l.text}</p>
             ) : (
               <p key={l.key} className={l.role === 'caller' ? 'text-right' : ''}>
-                <span className={`inline-block max-w-[85%] rounded-lg px-3 py-2 ${l.role === 'caller' ? 'bg-blue-600 text-white' : 'bg-white shadow-sm'}`}>
+                <span className={`inline-block max-w-[85%] rounded-lg px-3 py-2 ${l.role === 'caller' ? 'bg-brand-600 text-white' : 'bg-white shadow-sm'}`}>
                   {l.text}
                   {l.interrupted && <em className="ml-2 text-xs text-amber-700">(interrupted)</em>}
                 </span>
@@ -334,7 +334,7 @@ export default function CallPage({ cfg }: { cfg: Config }) {
               className="flex-1 rounded border px-3 py-2"
               autoFocus
             />
-            <button className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-white"><Icon name="send" />Send</button>
+            <button className="inline-flex items-center gap-1.5 rounded bg-brand-600 px-4 py-2 text-white"><Icon name="send" />Send</button>
             <button type="button" onClick={() => send({ type: 'silence' })} className="inline-flex items-center gap-1.5 rounded border px-3 py-2 text-sm">
               <Icon name="micoff" />Stay silent
             </button>
