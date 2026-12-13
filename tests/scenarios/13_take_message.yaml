@@ -1,0 +1,11 @@
+name: out of scope request becomes a message for the team
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Can I speak to a manager?
+  - say: Tell them my order was late, please call me on 0888 222 333
+  - say: no, bye
+expect:
+  outcome: message
+  messages: 1
+  tools: [take_message]
+  bookings: 0

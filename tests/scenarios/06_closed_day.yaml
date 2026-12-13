@@ -1,0 +1,9 @@
+name: caller asks for a day the business is closed
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Book a consultation on Sunday
+  - say: Monday then, the 21st... actually Tuesday
+  - say: bye
+expect:
+  bookings: 0
+  said: ["closed on Sundays", "Tuesday the 15th"]

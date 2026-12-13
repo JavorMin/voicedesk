@@ -1,0 +1,8 @@
+name: date beyond the booking horizon
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Book a fitting on 2027-03-01
+  - say: bye
+expect:
+  said: [days ahead]
+  bookings: 0

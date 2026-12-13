@@ -1,0 +1,15 @@
+name: playback cut before the name question was heard - the reply is not taken as a name
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Book a product demo on Thursday afternoon
+  - say: the first one
+  - barge_in: sorry, can you do 2 pm instead
+    heard_chars: 10
+  - say: Jane Placeholder
+  - say: 0888 123 456
+  - say: "yes"
+expect:
+  interrupted_turns: 1
+  bookings: 1
+  booked_start: "2026-12-17T14:00"
+  booked_name: Jane Placeholder

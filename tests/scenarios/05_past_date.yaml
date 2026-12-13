@@ -1,0 +1,8 @@
+name: caller gives a past date
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Can I book a demo on 2026-12-01
+  - say: bye
+expect:
+  bookings: 0
+  said: [in the past]

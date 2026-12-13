@@ -1,0 +1,11 @@
+name: Saturday short hours, caller picks a time by saying it
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Can I come in for an equipment fitting on Saturday afternoon?
+  - say: 1 pm please
+  - say: my name is Jane Placeholder
+  - say: 0888 123 456
+  - say: "yes"
+expect:
+  bookings: 1
+  booked_start: "2026-12-19T13:00"

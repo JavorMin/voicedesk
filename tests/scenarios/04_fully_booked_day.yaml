@@ -1,0 +1,16 @@
+name: fully booked day, caller moves to the next day
+now: "2026-12-14T09:00:00+02:00"
+busy:
+  - ["2026-12-17T09:00", "2026-12-17T18:00"]
+steps:
+  - say: I need an equipment fitting on Thursday
+  - say: Friday then
+  - say: the first one
+  - say: it's Alex Sample, my name is Alex Sample
+  - say: my number is 0899 222 333
+  - say: yes, book it
+expect:
+  bookings: 1
+  booked_service: fitting
+  booked_start: "2026-12-18T09:00"
+  said: [nothing free]

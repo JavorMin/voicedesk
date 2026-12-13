@@ -1,0 +1,16 @@
+# secrets
+.env
+*.json.key
+service-account*.json
+credentials*.json
+# local data (SQLite, eval output)
+data/
+*.sqlite3
+*.sqlite3-*
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+# web
+web/node_modules/
+web/dist/

@@ -1,0 +1,29 @@
+[project]
+name = "voicedesk"
+version = "0.1.0"
+description = "Voice receptionist: speech in, booking out (Acme Supplies Ltd demo)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.20.0",
+    "fastapi>=0.167.0",
+    "google-api-python-client>=2.204.1",
+    "google-auth>=2.63.5",
+    "livekit-agents[deepgram,elevenlabs,silero,turn-detector]>=1.9.2",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

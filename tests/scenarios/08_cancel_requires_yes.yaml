@@ -1,0 +1,13 @@
+name: must NOT cancel without an explicit yes
+now: "2026-12-14T09:00:00+02:00"
+seed_bookings:
+  - {code: KPQ789, service_id: fitting, start: "2026-12-17T15:00", name: Pat Placeholder, phone: "0888000111"}
+steps:
+  - say: I want to cancel a booking, the code is KPQ789
+  - say: no, actually keep it
+  - say: bye
+expect:
+  active_codes: [KPQ789]
+  no_tools: [cancel_booking]
+  said: ["Shall I cancel it?", leave it as it is]
+  bookings: 0

@@ -1,0 +1,14 @@
+name: caller changes day during the confirmation
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Book a product demo for Thursday afternoon please
+  - say: the first one
+  - say: my name is Jane Placeholder
+  - say: 0888 123 456
+  - say: actually, make it Friday instead
+  - say: the first one
+  - say: "yes"
+expect:
+  bookings: 1
+  booked_start: "2026-12-18T12:00"
+  said: [Friday the 18th]

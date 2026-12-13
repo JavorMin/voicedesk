@@ -1,0 +1,14 @@
+name: did not understand - repeat, rephrase, then offer a message
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: ""
+  - say: mumble mumble
+    confidence: 0.2
+  - say: ""
+  - say: "yes"
+  - say: Please ask someone to call me back on 0888 777 888
+expect:
+  said: [didn't catch that, still didn't get that, leave a message for the team]
+  messages: 1
+  outcome: message
+  bookings: 0

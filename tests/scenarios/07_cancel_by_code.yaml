@@ -1,0 +1,14 @@
+name: cancel an existing booking by confirmation code
+now: "2026-12-14T09:00:00+02:00"
+seed_bookings:
+  - {code: ABC234, service_id: demo, start: "2026-12-16T10:00", name: Pat Placeholder, phone: "0888000111"}
+steps:
+  - say: I need to cancel my appointment
+  - say: ABC234
+  - say: yes please
+  - say: no, that's all
+expect:
+  cancelled_codes: [ABC234]
+  tools: [find_booking, cancel_booking]
+  said: [is cancelled, Wednesday the 16th]
+  bookings: 0

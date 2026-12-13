@@ -1,0 +1,10 @@
+name: abusive caller - one polite redirect, then end the call
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: you're an idiot
+  - say: shut up
+expect:
+  said: [keep this friendly]
+  tools: [end_call]
+  ended: true
+  bookings: 0

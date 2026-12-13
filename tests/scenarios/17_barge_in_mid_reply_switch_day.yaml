@@ -1,0 +1,16 @@
+name: caller interrupts mid-reply and switches to Friday (in-flight generation cancelled)
+now: "2026-12-14T09:00:00+02:00"
+stream_delay: 0.05
+steps:
+  - say: Book a product demo on Thursday afternoon
+    no_wait: true
+  - barge_in: actually, make it Friday
+    after_segments: 2
+  - say: the first one
+  - say: my name is Jane Placeholder
+  - say: 0888 123 456
+  - say: "yes"
+expect:
+  interrupted_turns: 1
+  bookings: 1
+  booked_start: "2026-12-18T12:00"

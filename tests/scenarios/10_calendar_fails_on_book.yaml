@@ -1,0 +1,15 @@
+name: calendar insert fails at booking time - nothing is booked
+now: "2026-12-14T09:00:00+02:00"
+calendar_fail: insert
+steps:
+  - say: Book a showroom consultation tomorrow afternoon
+  - say: the first one
+  - say: my name is Jane Placeholder
+  - say: 0888 123 456
+  - say: "yes"
+  - say: no thanks, bye
+expect:
+  bookings: 0
+  tools: [book_appointment]
+  said: [can't reach our calendar]
+  not_said: [You're booked]

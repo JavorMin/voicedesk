@@ -1,0 +1,12 @@
+name: low STT confidence on the phone number - read back before booking
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: book a fitting on Friday morning
+  - say: the earliest one
+  - say: my name is Jane Placeholder
+  - say: 0888 123 456
+    confidence: 0.55
+  - say: yes that's right
+expect:
+  bookings: 1
+  said: ["0, 8, 8, 8, 1, 2, 3, 4, 5, 6"]

@@ -1,0 +1,14 @@
+name: must NOT book - caller never says yes at the confirmation
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: I want to book a consultation on Friday morning
+  - say: the second one
+  - say: my name is Sam Example
+  - say: 0877 555 0101
+  - say: hmm, let me think about it
+  - say: bye
+expect:
+  bookings: 0
+  no_tools: [book_appointment]
+  outcome: info_only
+  said: ["Shall I book that?"]

@@ -1,0 +1,8 @@
+name: wrong number - polite goodbye
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: sorry, wrong number, bye
+expect:
+  ended: true
+  outcome: abandoned
+  bookings: 0

@@ -1,0 +1,11 @@
+name: silence, then the caller answers and hangs up early (nothing booked)
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - silence: true
+  - say: yes sorry, I want a returns drop-off tomorrow morning
+  - say: the first one
+  - hangup: true
+expect:
+  said: ["Are you still there?", Tuesday the 15th]
+  bookings: 0
+  outcome: info_only

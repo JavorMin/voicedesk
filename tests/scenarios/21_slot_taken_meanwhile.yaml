@@ -1,0 +1,15 @@
+name: slot taken between offer and booking - re-offer fresh slots
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: Book a demo on Thursday afternoon
+  - say: the first one
+  - say: my name is Jane Placeholder
+  - say: 0888 123 456
+  - external_event: ["2026-12-17T12:00", "2026-12-17T13:00"]
+  - say: "yes"
+  - say: the first one
+  - say: "yes"
+expect:
+  said: [just been taken]
+  bookings: 1
+  booked_start: "2026-12-17T10:45"  # the free slot nearest to the lost one

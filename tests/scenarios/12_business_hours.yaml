@@ -1,0 +1,10 @@
+name: hours and address question
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - say: What are your opening hours?
+  - say: no thanks, bye
+expect:
+  outcome: info_only
+  tools: [get_business_info]
+  said: [Saturday 10 AM to 2 PM, Placeholder Street]
+  bookings: 0

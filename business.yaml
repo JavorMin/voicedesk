@@ -1,0 +1,77 @@
+# ALL CONTENT IN THIS FILE IS A SYNTHETIC PLACEHOLDER for the fictional
+# company "Acme Supplies Ltd". Swap any value here; no code change is needed.
+# (Restart the server after editing.)
+
+business:
+  name: Acme Supplies Ltd
+  short_name: Acme Supplies
+  address: 12 Placeholder Street, Sofia
+  phone: "+359 2 000 0000"
+  timezone: Europe/Sofia
+  staff: [Alex (placeholder), Sam (placeholder)]
+  policies:
+    - Please arrive five minutes before your appointment.
+    - Cancellations are free up to 24 hours before the appointment.
+
+# Opening hours per weekday, 24h local time. A missing weekday means closed.
+hours:
+  mon: ["09:00", "18:00"]
+  tue: ["09:00", "18:00"]
+  wed: ["09:00", "18:00"]
+  thu: ["09:00", "18:00"]
+  fri: ["09:00", "18:00"]
+  sat: ["10:00", "14:00"]
+
+# Services of different lengths (makes the slot logic interesting).
+services:
+  - id: consultation
+    name: showroom consultation
+    minutes: 30
+    aliases: [consultation, consult, showroom]
+  - id: demo
+    name: product demo
+    minutes: 45
+    aliases: [demo, demonstration, product demo]
+  - id: fitting
+    name: equipment fitting
+    minutes: 60
+    aliases: [fitting, fit, installation, install]
+  - id: returns
+    name: returns drop-off
+    minutes: 15
+    aliases: [return, returns, drop-off, drop off, refund]
+
+booking:
+  slot_grid_minutes: 15     # candidate start times every N minutes from opening
+  buffer_minutes: 10        # gap kept free around existing appointments
+  min_notice_minutes: 120   # earliest bookable start = now + notice
+  horizon_days: 30          # furthest bookable day from today
+  max_slots_offered: 3      # never offer more than this many at once
+  offer_spacing_minutes: 60 # offered slots at least this far apart (unless a time was asked for)
+
+limits:
+  max_call_seconds: 240     # hard call length
+  max_concurrent_calls: 2   # per server process
+  max_calls_per_day: 200    # demo budget guard
+  silence_seconds: 8        # "are you still there?" after this much silence
+  unintelligible_confidence: 0.35  # STT confidence below this = not understood
+  low_confidence: 0.7       # below this = read back names / numbers
+
+barge_in:
+  min_words: 2              # caller speech shorter than this is a back-channel...
+  backchannels: ["mm", "mhm", "mm-hm", "hmm", "uh-huh", "uh huh", "okay", "ok", "yeah", "yep", "yes", "right", "sure", "aha", "alright"]
+
+# Fixed lines the system speaks without the LLM.
+lines:
+  greeting: "Hello, you've reached Acme Supplies. I'm the AI assistant. How can I help you today?"
+  repeat: "Sorry, I didn't catch that. Could you say it again?"
+  rephrase: "Sorry, I still didn't get that. You can say something like: book a product demo on Friday."
+  offer_message: "I'm having trouble understanding. Would you like to leave a message for the team instead?"
+  still_there: "Are you still there?"
+  silence_goodbye: "I haven't heard anything, so I'll end the call now. Goodbye."
+  filler: "One moment, please."
+  fallback_error: "Sorry, I'm having a technical problem right now. I can take a message and someone will call you back. What would you like to say?"
+  message_saved_goodbye: "Thank you, I've passed your message on. Goodbye."
+  time_limit: "We've reached the time limit for this call. Thanks for calling Acme Supplies. Goodbye."
+  line_trouble: "Sorry, I am having trouble hearing you on this line. Please call us back in a few minutes. Goodbye."
+  goodbye: "Thanks for calling Acme Supplies. Goodbye."

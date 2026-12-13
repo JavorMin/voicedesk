@@ -1,0 +1,18 @@
+name: happy path - book a demo on Thursday afternoon
+now: "2026-12-14T09:00:00+02:00"   # Monday
+steps:
+  - say: Hi, I'd like to book a product demo on Thursday afternoon
+  - say: the first one
+  - say: My name is Jane Placeholder
+  - say: 0888 123 456
+  - say: yes please
+  - say: no that's all, bye
+expect:
+  outcome: booked
+  bookings: 1
+  booked_service: demo
+  booked_start: "2026-12-17T12:00"
+  booked_name: Jane Placeholder
+  said: [confirmation code, "Shall I book that?"]
+  tools: [check_availability, book_appointment, end_call]
+  ended: true

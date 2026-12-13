@@ -1,0 +1,14 @@
+name: calendar API down - no guessing, offer a message instead
+now: "2026-12-14T09:00:00+02:00"
+calendar_fail: busy
+steps:
+  - say: Book a demo on Thursday
+  - say: yes please
+  - say: Please call me back about a demo, my number is 0888 111 222
+  - say: no thanks, bye
+expect:
+  bookings: 0
+  messages: 1
+  outcome: message
+  said: [can't reach our calendar, leave a message]
+  not_said: [I have]

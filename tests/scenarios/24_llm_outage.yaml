@@ -1,0 +1,13 @@
+name: LLM outage - neutral fallback line, then take a message
+now: "2026-12-14T09:00:00+02:00"
+llm_fail: true
+caller_id: "0888444555"
+steps:
+  - say: I want to book a demo
+  - say: Please call me back about booking a demo
+expect:
+  said: [technical problem, passed your message on]
+  messages: 1
+  outcome: message
+  bookings: 0
+  ended: true

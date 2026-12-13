@@ -1,0 +1,10 @@
+name: caller goes silent - check in once, then hang up
+now: "2026-12-14T09:00:00+02:00"
+steps:
+  - silence: true
+  - silence: true
+expect:
+  said: ["Are you still there?", end the call now]
+  ended: true
+  outcome: abandoned
+  bookings: 0
