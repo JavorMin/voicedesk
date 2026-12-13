@@ -39,7 +39,7 @@
 
 <picture><img src="docs/divider.svg" width="100%" alt=""></picture>
 
-## <picture><img src="docs/icons/bell.svg" width="36" align="center" alt=""></picture>&nbsp;1. Purpose
+## <picture><img src="docs/icons/bell.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;1. Purpose
 
 A telephone call is difficult for software. Callers interrupt, change their decisions and speak unclear words. Two callers can ask for the same time.
 
@@ -51,7 +51,7 @@ voicedesk keeps the model away from the important decisions:
 
 The demo company is fictional. All names and numbers are synthetic.
 
-## <picture><img src="docs/icons/wave.svg" width="36" align="center" alt=""></picture>&nbsp;2. How the pipeline operates
+## <picture><img src="docs/icons/wave.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;2. How the pipeline operates
 
 ![Pipeline diagram: speech goes to the call session. The AI step selects words and tools. A tool guard examines each appointment before it reaches the calendar.](docs/architecture.svg)
 
@@ -83,7 +83,7 @@ If a tool is in operation, the tool completes first. Thus an appointment is neve
 - If the time is not free, the system offers the nearest free times.
 - The event number comes from the confirmation code. Thus a second attempt cannot make a second event.
 
-## <picture><img src="docs/icons/calcheck.svg" width="36" align="center" alt=""></picture>&nbsp;3. Test results
+## <picture><img src="docs/icons/calcheck.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;3. Test results
 
 Date of the test: 2026-12-13. The test used a clean copy of this repository and the offline mode.
 
@@ -102,7 +102,7 @@ Date of the test: 2026-12-13. The test used a clean copy of this repository and 
 
 <picture><img src="docs/divider.svg" width="100%" alt=""></picture>
 
-## <picture><img src="docs/icons/terminal.svg" width="36" align="center" alt=""></picture>&nbsp;4. Start the system
+## <picture><img src="docs/icons/terminal.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;4. Start the system
 
 You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version. Keys are not necessary.
 
@@ -134,7 +134,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version
 
 5. Open <http://127.0.0.1:8102> in a browser.
 
-## <picture><img src="docs/icons/phone.svg" width="36" align="center" alt=""></picture>&nbsp;5. Use the system
+## <picture><img src="docs/icons/phone.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;5. Use the system
 
 1. Select **Typed text**.
 2. Click **Call**.
@@ -151,7 +151,7 @@ To make a call from the terminal, use `uv run python -m brain.textloop`.
 
 To change the company, the services or the opening hours, edit `business.yaml`. It is not necessary to change the code.
 
-## <picture><img src="docs/icons/plug.svg" width="36" align="center" alt=""></picture>&nbsp;6. Connect the live services
+## <picture><img src="docs/icons/plug.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;6. Connect the live services
 
 Copy `.env.example` to `.env`. You can connect each service independently. Start the server again after each change.
 
@@ -185,7 +185,7 @@ Write your key in `ANTHROPIC_API_KEY`.
 
 The call page then shows the button **Call via LiveKit**.
 
-## <picture><img src="docs/icons/flask.svg" width="36" align="center" alt=""></picture>&nbsp;7. Do the tests
+## <picture><img src="docs/icons/flask.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;7. Do the tests
 
 | Task | Command |
 |---|---|
@@ -193,7 +193,7 @@ The call page then shows the button **Call via LiveKit**.
 | Measure the 26 scripted calls | `uv run python scripts/eval.py` |
 | Make two real calls to a server in operation | `uv run python scripts/smoke_call.py` |
 
-## <picture><img src="docs/icons/lifebuoy.svg" width="36" align="center" alt=""></picture>&nbsp;8. Failure control
+## <picture><img src="docs/icons/lifebuoy.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;8. Failure control
 
 | Failure | Reaction of the system |
 |---|---|
@@ -205,7 +205,7 @@ The call page then shows the button **Call via LiveKit**.
 | The caller gives instructions to the model | The tool guard continues to do all checks |
 | A tool has an error | The model gets an error result. The call continues. |
 
-## <picture><img src="docs/icons/micoff.svg" width="36" align="center" alt=""></picture>&nbsp;9. Limits
+## <picture><img src="docs/icons/micoff.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;9. Limits
 
 - **The live services have no real test.** No real speech, calendar event or model call went through this system.
 - The offline program knows only a small number of sentences. Its function is to operate the session, not to talk freely.
@@ -213,7 +213,7 @@ The call page then shows the button **Call via LiveKit**.
 - The appointment lock operates in one server process only.
 - There is no telephone number and no hosted demo.
 
-## <picture><img src="docs/icons/folder.svg" width="36" align="center" alt=""></picture>&nbsp;10. Files and documents
+## <picture><img src="docs/icons/folder.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;10. Files and documents
 
 ```text
 brain/          call session, tools, calendar, prompts, offline program
