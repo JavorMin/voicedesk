@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { getJSON, type Config } from './api'
 import { ModeBadges, OfflineBanner } from './ui'
+import { Icon, LOGO } from './icons'
 import CallPage from './CallPage'
 import AdminPage from './AdminPage'
 
@@ -23,10 +24,10 @@ function App() {
     <>
       <OfflineBanner mode={cfg.mode} />
       <header className="flex flex-wrap items-center gap-4 border-b bg-white px-4 py-3">
-        <h1 className="text-lg font-semibold">{cfg.business} <span className="font-normal text-slate-500">front desk (demo)</span></h1>
+        <h1 className="flex items-center gap-2 text-lg font-semibold"><img src={LOGO} alt="" className="size-7" />{cfg.business} <span className="font-normal text-slate-500">front desk (demo)</span></h1>
         <nav className="flex gap-3 text-sm">
-          <a href="#/" className={admin ? 'text-blue-700 underline' : 'font-semibold'}>Call</a>
-          <a href="#/admin" className={admin ? 'font-semibold' : 'text-blue-700 underline'}>Admin</a>
+          <a href="#/" className={`inline-flex items-center gap-1.5 ${admin ? 'text-blue-700 underline' : 'font-semibold'}`}><Icon name="phone" />Call</a>
+          <a href="#/admin" className={`inline-flex items-center gap-1.5 ${admin ? 'font-semibold' : 'text-blue-700 underline'}`}><Icon name="gauge" />Admin</a>
         </nav>
         <div className="ml-auto"><ModeBadges mode={cfg.mode} /></div>
       </header>

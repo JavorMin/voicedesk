@@ -1,13 +1,13 @@
 <div align="center">
 
-# voicedesk
+<picture><img src="docs/banner.svg" width="100%" alt="voicedesk. It answers the call, finds a free time and makes the appointment."></picture>
 
 **A voice receptionist that answers a call, finds a free time and makes the appointment.**
 
-[![ci](https://github.com/JavorMin/voicedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/JavorMin/voicedesk/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/Python-3.12-1D4E89)
-![React 19](https://img.shields.io/badge/React-19-1D4E89)
-![License MIT](https://img.shields.io/badge/license-MIT-5B6472)
+[![ci](https://img.shields.io/github/actions/workflow/status/JavorMin/voicedesk/ci.yml?branch=main&label=ci&style=flat-square&labelColor=1D356D)](https://github.com/JavorMin/voicedesk/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-C23E73?style=flat-square&labelColor=1D356D)
+![React 19](https://img.shields.io/badge/React-19-C23E73?style=flat-square&labelColor=1D356D)
+![License MIT](https://img.shields.io/badge/license-MIT-C23E73?style=flat-square&labelColor=1D356D)
 
 ![The voicedesk call page: a conversation, the tool call that makes the appointment, and the appointment in the calendar](docs/screenshot.jpg)
 
@@ -20,18 +20,26 @@
 
 ## Contents
 
-1. [Purpose](#1-purpose)
-2. [How the pipeline operates](#2-how-the-pipeline-operates)
-3. [Test results](#3-test-results)
-4. [Start the system](#4-start-the-system)
-5. [Use the system](#5-use-the-system)
-6. [Connect the live services](#6-connect-the-live-services)
-7. [Do the tests](#7-do-the-tests)
-8. [Failure control](#8-failure-control)
-9. [Limits](#9-limits)
-10. [Files and documents](#10-files-and-documents)
+<table>
+<tr>
+<td align="center" width="20%"><a href="#1-purpose"><img src="docs/icons/bell.svg" width="44" alt=""><br>Purpose</a></td>
+<td align="center" width="20%"><a href="#2-how-the-pipeline-operates"><img src="docs/icons/wave.svg" width="44" alt=""><br>How the pipeline operates</a></td>
+<td align="center" width="20%"><a href="#3-test-results"><img src="docs/icons/calcheck.svg" width="44" alt=""><br>Test results</a></td>
+<td align="center" width="20%"><a href="#4-start-the-system"><img src="docs/icons/terminal.svg" width="44" alt=""><br>Start the system</a></td>
+<td align="center" width="20%"><a href="#5-use-the-system"><img src="docs/icons/phone.svg" width="44" alt=""><br>Use the system</a></td>
+</tr>
+<tr>
+<td align="center" width="20%"><a href="#6-connect-the-live-services"><img src="docs/icons/plug.svg" width="44" alt=""><br>Connect the live services</a></td>
+<td align="center" width="20%"><a href="#7-do-the-tests"><img src="docs/icons/flask.svg" width="44" alt=""><br>Do the tests</a></td>
+<td align="center" width="20%"><a href="#8-failure-control"><img src="docs/icons/lifebuoy.svg" width="44" alt=""><br>Failure control</a></td>
+<td align="center" width="20%"><a href="#9-limits"><img src="docs/icons/micoff.svg" width="44" alt=""><br>Limits</a></td>
+<td align="center" width="20%"><a href="#10-files-and-documents"><img src="docs/icons/folder.svg" width="44" alt=""><br>Files and documents</a></td>
+</tr>
+</table>
 
-## 1. Purpose
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
+
+## <picture><img src="docs/icons/bell.svg" width="36" align="center" alt=""></picture>&nbsp;1. Purpose
 
 A telephone call is difficult for software. Callers interrupt, change their decisions and speak unclear words. Two callers can ask for the same time.
 
@@ -43,7 +51,7 @@ voicedesk keeps the model away from the important decisions:
 
 The demo company is fictional. All names and numbers are synthetic.
 
-## 2. How the pipeline operates
+## <picture><img src="docs/icons/wave.svg" width="36" align="center" alt=""></picture>&nbsp;2. How the pipeline operates
 
 ![Pipeline diagram: speech goes to the call session. The AI step selects words and tools. A tool guard examines each appointment before it reaches the calendar.](docs/architecture.svg)
 
@@ -75,7 +83,7 @@ If a tool is in operation, the tool completes first. Thus an appointment is neve
 - If the time is not free, the system offers the nearest free times.
 - The event number comes from the confirmation code. Thus a second attempt cannot make a second event.
 
-## 3. Test results
+## <picture><img src="docs/icons/calcheck.svg" width="36" align="center" alt=""></picture>&nbsp;3. Test results
 
 Date of the test: 2026-12-13. The test used a clean copy of this repository and the offline mode.
 
@@ -92,7 +100,9 @@ Date of the test: 2026-12-13. The test used a clean copy of this repository and 
 | Time from the end of speech to the first audio | **Not measured** (keys are necessary) |
 | Cost for each call | **Not measured** (a key is necessary) |
 
-## 4. Start the system
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
+
+## <picture><img src="docs/icons/terminal.svg" width="36" align="center" alt=""></picture>&nbsp;4. Start the system
 
 You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version. Keys are not necessary.
 
@@ -124,7 +134,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version
 
 5. Open <http://127.0.0.1:8102> in a browser.
 
-## 5. Use the system
+## <picture><img src="docs/icons/phone.svg" width="36" align="center" alt=""></picture>&nbsp;5. Use the system
 
 1. Select **Typed text**.
 2. Click **Call**.
@@ -141,7 +151,7 @@ To make a call from the terminal, use `uv run python -m brain.textloop`.
 
 To change the company, the services or the opening hours, edit `business.yaml`. It is not necessary to change the code.
 
-## 6. Connect the live services
+## <picture><img src="docs/icons/plug.svg" width="36" align="center" alt=""></picture>&nbsp;6. Connect the live services
 
 Copy `.env.example` to `.env`. You can connect each service independently. Start the server again after each change.
 
@@ -175,7 +185,7 @@ Write your key in `ANTHROPIC_API_KEY`.
 
 The call page then shows the button **Call via LiveKit**.
 
-## 7. Do the tests
+## <picture><img src="docs/icons/flask.svg" width="36" align="center" alt=""></picture>&nbsp;7. Do the tests
 
 | Task | Command |
 |---|---|
@@ -183,7 +193,7 @@ The call page then shows the button **Call via LiveKit**.
 | Measure the 26 scripted calls | `uv run python scripts/eval.py` |
 | Make two real calls to a server in operation | `uv run python scripts/smoke_call.py` |
 
-## 8. Failure control
+## <picture><img src="docs/icons/lifebuoy.svg" width="36" align="center" alt=""></picture>&nbsp;8. Failure control
 
 | Failure | Reaction of the system |
 |---|---|
@@ -195,7 +205,7 @@ The call page then shows the button **Call via LiveKit**.
 | The caller gives instructions to the model | The tool guard continues to do all checks |
 | A tool has an error | The model gets an error result. The call continues. |
 
-## 9. Limits
+## <picture><img src="docs/icons/micoff.svg" width="36" align="center" alt=""></picture>&nbsp;9. Limits
 
 - **The live services have no real test.** No real speech, calendar event or model call went through this system.
 - The offline program knows only a small number of sentences. Its function is to operate the session, not to talk freely.
@@ -203,7 +213,7 @@ The call page then shows the button **Call via LiveKit**.
 - The appointment lock operates in one server process only.
 - There is no telephone number and no hosted demo.
 
-## 10. Files and documents
+## <picture><img src="docs/icons/folder.svg" width="36" align="center" alt=""></picture>&nbsp;10. Files and documents
 
 ```text
 brain/          call session, tools, calendar, prompts, offline program
@@ -213,11 +223,13 @@ web/            React user interface
 tests/          automatic tests and 26 scripted calls
 scripts/        evaluation and real-server test
 business.yaml   company data
-docs/           diagram, screenshot, presentation
+docs/           banner, icons, diagram, screenshot, presentation
 ```
 
 - [Presentation (PDF)](docs/presentation.pdf): a short description of the project with pictures.
 - [DECISIONS.md](DECISIONS.md): each technical decision, the options and the data.
+
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
 
 **Language:** This file follows the writing rules of ASD-STE100 Simplified Technical English. It has no formal STE certification.
 

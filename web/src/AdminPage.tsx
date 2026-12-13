@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getJSON } from './api'
+import { Icon } from './icons'
 
 type Call = {
   id: string; started_at: string; channel: string; outcome: string | null; duration_s: number | null; turns: number
@@ -40,10 +41,10 @@ export default function AdminPage() {
   return (
     <div className="space-y-6">
       {err && <p className="text-red-700">{err}</p>}
-      <button onClick={load} className="rounded border px-3 py-1 text-sm">Refresh</button>
+      <button onClick={load} className="inline-flex items-center gap-1.5 rounded border px-3 py-1 text-sm"><Icon name="retry" />Refresh</button>
 
       <section>
-        <h2 className="mb-2 font-semibold">Latency summary</h2>
+        <h2 className="mb-2 flex items-center gap-2 font-semibold"><Icon name="gauge" className="size-5" />Latency summary</h2>
         {stats && (
           <div className="grid gap-3 sm:grid-cols-3">
             {Object.entries(stats.latency_ms).map(([k, v]) => (
@@ -63,7 +64,7 @@ export default function AdminPage() {
       </section>
 
       <section>
-        <h2 className="mb-2 font-semibold">Calls</h2>
+        <h2 className="mb-2 flex items-center gap-2 font-semibold"><Icon name="phone" className="size-5" />Calls</h2>
         <table className="w-full border bg-white text-sm" data-testid="calls-table">
           <thead className="bg-slate-100 text-left">
             <tr><th className="p-2">Started</th><th>Outcome</th><th>Duration</th><th>Turns</th><th>LLM first token p50</th><th>First audio p50</th><th>Mode</th></tr>
@@ -84,7 +85,7 @@ export default function AdminPage() {
 
       {detail && (
         <section className="rounded border bg-white p-4">
-          <h2 className="font-semibold">Call {detail.call.id}</h2>
+          <h2 className="flex items-center gap-2 font-semibold"><Icon name="log" className="size-5" />Call {detail.call.id}</h2>
           <p className="text-xs text-slate-500">
             {detail.call.channel}, model {detail.call.model}, prompt {detail.call.prompt_version}, outcome {detail.call.outcome}
           </p>
@@ -112,7 +113,7 @@ export default function AdminPage() {
       )}
 
       <section>
-        <h2 className="mb-2 font-semibold">Upcoming bookings</h2>
+        <h2 className="mb-2 flex items-center gap-2 font-semibold"><Icon name="calcheck" className="size-5" />Upcoming bookings</h2>
         <ul className="space-y-1 text-sm" data-testid="bookings">
           {bookings.map((b) => (
             <li key={b.code} className="rounded border bg-white px-3 py-2">
@@ -124,7 +125,7 @@ export default function AdminPage() {
       </section>
 
       <section>
-        <h2 className="mb-2 font-semibold">Messages for a human</h2>
+        <h2 className="mb-2 flex items-center gap-2 font-semibold"><Icon name="message" className="size-5" />Messages for a human</h2>
         <ul className="space-y-1 text-sm">
           {messages.map((m) => (
             <li key={m.id} className="rounded border bg-white px-3 py-2">

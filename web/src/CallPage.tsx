@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Room } from 'livekit-client'
 import { getJSON, localTime, type Config, type Modes } from './api'
 import { isEcho, Player, Recognizer, speechSupported } from './speech'
+import { Icon } from './icons'
 
 type Line = { key: string; turn: number; role: 'assistant' | 'caller' | 'tool'; text: string; interrupted?: boolean; error?: boolean }
 type Indicator = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking' | 'ended'
@@ -291,16 +292,16 @@ export default function CallPage({ cfg }: { cfg: Config }) {
 
         <div className="mt-4 flex gap-3">
           {!inCall ? (
-            <button onClick={startCall} className="rounded-lg bg-emerald-600 px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700">
-              Call
+            <button onClick={startCall} className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700">
+              <Icon name="phone" className="size-5" />Call
             </button>
           ) : (
-            <button onClick={hangUp} className="rounded-lg bg-red-600 px-6 py-3 text-lg font-semibold text-white hover:bg-red-700">
-              Hang up
+            <button onClick={hangUp} className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-6 py-3 text-lg font-semibold text-white hover:bg-red-700">
+              <Icon name="hangup" className="size-6" />Hang up
             </button>
           )}
           {cfg.mode.voice === 'livekit' && !inCall && (
-            <button onClick={startLiveKit} className="rounded-lg border px-4 py-3 text-sm">Call via LiveKit</button>
+            <button onClick={startLiveKit} className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-3 text-sm"><Icon name="wave" />Call via LiveKit</button>
           )}
         </div>
         {notice && <p className="mt-3 rounded bg-red-50 p-2 text-sm text-red-800">{notice}</p>}
@@ -310,7 +311,7 @@ export default function CallPage({ cfg }: { cfg: Config }) {
           {lines.length === 0 && <p className="text-slate-500">Press Call. The receptionist greets you; ask for an appointment.</p>}
           {lines.map((l) =>
             l.role === 'tool' ? (
-              <p key={l.key} className={`font-mono text-xs ${l.error ? 'text-red-700' : 'text-slate-500'}`}>tool: {l.text}</p>
+              <p key={l.key} className={`font-mono text-xs ${l.error ? 'text-red-700' : 'text-slate-500'}`}><Icon name="shield" className="mr-1 size-3.5 align-text-bottom" />tool: {l.text}</p>
             ) : (
               <p key={l.key} className={l.role === 'caller' ? 'text-right' : ''}>
                 <span className={`inline-block max-w-[85%] rounded-lg px-3 py-2 ${l.role === 'caller' ? 'bg-blue-600 text-white' : 'bg-white shadow-sm'}`}>
@@ -333,16 +334,16 @@ export default function CallPage({ cfg }: { cfg: Config }) {
               className="flex-1 rounded border px-3 py-2"
               autoFocus
             />
-            <button className="rounded bg-blue-600 px-4 py-2 text-white">Send</button>
-            <button type="button" onClick={() => send({ type: 'silence' })} className="rounded border px-3 py-2 text-sm">
-              Stay silent
+            <button className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-white"><Icon name="send" />Send</button>
+            <button type="button" onClick={() => send({ type: 'silence' })} className="inline-flex items-center gap-1.5 rounded border px-3 py-2 text-sm">
+              <Icon name="micoff" />Stay silent
             </button>
           </form>
         )}
       </section>
 
       <aside className="rounded-lg border bg-white p-4">
-        <h2 className="font-semibold">Calendar</h2>
+        <h2 className="flex items-center gap-2 font-semibold"><Icon name="calcheck" className="size-5" />Calendar</h2>
         <p className="text-xs text-slate-500">
           {cal?.mode.calendar === 'google' ? 'Google Calendar' : 'Local demo calendar (SQLite)'}, {cfg.timezone}. Bookings appear here as they land.
         </p>
